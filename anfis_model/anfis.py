@@ -250,7 +250,7 @@ def backprop(ANFISObj, columnX, columns, theWSum, theW, theLayerFive):
 
                         acum = acum - theW[consequent,rowX] * np.sum(dW_dAplha)
                         acum = acum / theWSum[rowX]**2
-                        bucket1[consequent] = fConsequent * acum
+                        bucket1[consequent] = float(np.ravel(fConsequent * acum)[0])
 
                     sum1 = np.sum(bucket1)
 
